@@ -59,7 +59,7 @@ export const ViewModeToggle = ({ value, onChange }: ViewModeToggleProps) => {
             onClick={() => onChange(option.value)}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-sm border font-medium transition-colors ${
               value === option.value
-                ? "bg-primary text-white border-primary"
+                ? "bg-primary/10 text-primary border-primary/30"
                 : "bg-white text-ink/70 border-black/10 hover:border-primary/40"
             }`}
           >

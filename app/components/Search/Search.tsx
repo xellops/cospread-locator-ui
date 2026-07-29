@@ -3,21 +3,22 @@ import { useEffect, useState } from "react";
 import { Business, Product, ResourceType } from "@/app/lib/search/types";
 import { useDebouncedValue } from "@/app/lib/search/useDebouncedValue";
 import { Coordinates } from "@/app/lib/search/useGeolocation";
-import { SearchInput } from "./SearchInput";
 import { ResourceTypeToggle } from "./ResourceTypeToggle";
 import { SearchResultsList } from "./SearchResultsList";
 import { SearchMap } from "./SearchMap";
 import { ViewMode, ViewModeToggle } from "./ViewModeToggle";
+import { ListLayout, ListLayoutToggle } from "./ListLayoutToggle";
 
 export interface SearchProps {
   location: Coordinates | null;
   radiusKm: number;
+  searchText: string;
 }
 
-export const Search = ({ location, radiusKm }: SearchProps) => {
-  const [searchText, setSearchText] = useState("");
+export const Search = ({ location, radiusKm, searchText }: SearchProps) => {
   const [resourceType, setResourceType] = useState<ResourceType>(ResourceType.PRODUCT);
   const [viewMode, setViewMode] = useState<ViewMode>("list");
+  const [listLayout, setListLayout] = useState<ListLayout>("line");
   const [records, setRecords] = useState<(Product | Business)[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -66,15 +67,14 @@ export const Search = ({ location, radiusKm }: SearchProps) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <SearchInput value={searchText} onChange={setSearchText} />
-
-      <div className="flex justify-start">
-        <ResourceTypeToggle value={resourceType} onChange={setResourceType} />
-      </div>
+      <ResourceTypeToggle value={resourceType} onChange={setResourceType} />
 
       <div className="flex flex-col gap-2">
-        <div className="flex justify-end">
+        <div className="flex items-center justify-between gap-2">
           <ViewModeToggle value={viewMode} onChange={setViewMode} />
+          {viewMode === "list" && (
+            <ListLayoutToggle value={listLayout} onChange={setListLayout} />
+          )}
         </div>
 
         {viewMode === "map" ? (
@@ -85,6 +85,7 @@ export const Search = ({ location, radiusKm }: SearchProps) => {
             records={visibleRecords}
             isLoading={isLoading}
             error={visibleError}
+            layout={listLayout}
           />
         )}
       </div>
