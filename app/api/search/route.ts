@@ -14,7 +14,7 @@ interface UpstreamBusiness extends Business {
 }
 
 function buildFileUrl(key?: string | null): string | undefined {
-  const fileBaseUrl = process.env.COSPREAD_FILE_BASE_URL;
+  const fileBaseUrl = process.env.NEXT_PUBLIC_COSPREAD_FILE_BASE_URL;
   if (!key || !fileBaseUrl) return undefined;
   return `${fileBaseUrl.replace(/\/$/, "")}/${key.replace(/^\//, "")}`;
 }
@@ -22,8 +22,9 @@ function buildFileUrl(key?: string | null): string | undefined {
 function withProductImage(product: UpstreamProduct): Product {
   const attachments = product.attachments ?? [];
   const attachment =
-    attachments.find((a) => a.reference === product.defaultAttachmentReference) ??
-    attachments[0];
+    attachments.find(
+      (a) => a.reference === product.defaultAttachmentReference,
+    ) ?? attachments[0];
 
   return { ...product, imageUrl: buildFileUrl(attachment?.file?.key) };
 }
@@ -33,11 +34,14 @@ function withBusinessLogo(business: UpstreamBusiness): Business {
 }
 
 export async function GET(request: NextRequest) {
-  const baseUrl = process.env.COSPREAD_MARKET_API_BASE_URL;
+  const baseUrl = process.env.NEXT_PUBLIC_COSPREAD_MARKET_API_BASE_URL;
 
   if (!baseUrl) {
     return NextResponse.json(
-      { message: "Search is not configured (missing COSPREAD_MARKET_API_BASE_URL)" },
+      {
+        message:
+          "Search is not configured (missing NEXT_PUBLIC_COSPREAD_MARKET_API_BASE_URL)",
+      },
       { status: 500 },
     );
   }
@@ -65,7 +69,9 @@ export async function GET(request: NextRequest) {
       : {};
 
   const isBusinessSearch = resourceType === ResourceType.BUSINESS_PROFILE;
-  const upstreamPath = isBusinessSearch ? "/v1/search/businesses" : "/v1/search";
+  const upstreamPath = isBusinessSearch
+    ? "/v1/search/businesses"
+    : "/v1/search";
   const upstreamUrl = `${baseUrl}${upstreamPath}?page=${page}&limit=${limit}`;
 
   const body = isBusinessSearch

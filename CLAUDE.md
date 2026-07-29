@@ -21,7 +21,7 @@ CoSpread Locator is an early-stage Next.js App Router project ("Your Number 1 It
 - `app/page.tsx` — home route, composes `Container` + `SearchInput`.
 - `app/components/` — presentational components, one subfolder per feature area (e.g. `Search/SearchInput.tsx`). No shared component library or state management is set up yet; components are plain function components with local `useState`.
 - Styling is Tailwind CSS v4 (`@import "tailwindcss"` in `app/globals.css`, configured via `@tailwindcss/postcss`), not the classic `tailwind.config.js`.
-- `COSPREAD_MARKET_API_BASE_URL` (in `.env.local`, gitignored) is the only environment variable defined so far — the base URL for the market/locator backend API. No API client or fetch layer exists in the codebase yet; this is likely the next integration point.
+- `NEXT_PUBLIC_COSPREAD_MARKET_API_BASE_URL` (in `.env.local`, gitignored) is the only environment variable defined so far — the base URL for the market/locator backend API. No API client or fetch layer exists in the codebase yet; this is likely the next integration point.
 - Path alias `@/*` maps to the repo root (`tsconfig.json`).
 
 Since this Next.js version diverges from training data (per `AGENTS.md`), consult `node_modules/next/dist/docs/` for current App Router APIs before assuming behavior from prior Next.js knowledge — this matters especially for routing, caching/data-fetching, and config option names, which are the areas most likely to have changed.
